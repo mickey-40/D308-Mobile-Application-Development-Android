@@ -1,44 +1,64 @@
 package com.example.vacationscheduler.ui;
 
-public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.VacationViewHolder> {
-    private List<Vacation> data = new ArrayList<>();
-    private final Consumer<Vacation> onClick;
-    private final Consumer<Vacation> onLongClick;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 
-    public VacationAdapter(Consumer<Vacation> onClick, Consumer<Vacation> onLongClick) {
-        this.onClick = onClick; this.onLongClick = onLongClick;
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.vacationscheduler.data.entity.Vacation;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class VacationAdapter extends RecyclerView.Adapter<VacationAdapter.VacationViewHolder> {
+
+    public interface OnItemClick { void onClick(Vacation v); }
+    public interface OnItemLongClick { void onLongClick(Vacation v); }
+
+    private final OnItemClick onClick;
+    private final OnItemLongClick onLongClick;
+    private List<Vacation> data = new ArrayList<>();
+
+    public VacationAdapter(OnItemClick onClick, OnItemLongClick onLongClick) {
+        this.onClick = onClick;
+        this.onLongClick = onLongClick;
     }
 
     public void submit(List<Vacation> vacations) {
-        data = vacations;
+        data = vacations != null ? vacations : new ArrayList<>();
         notifyDataSetChanged();
     }
 
+    @NonNull
     @Override
-    public VacationViewHolder onCreateViewHolder(ViewGroup parent, int viewType) {
+    public VacationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View v = LayoutInflater.from(parent.getContext())
                 .inflate(android.R.layout.simple_list_item_2, parent, false);
         return new VacationViewHolder(v);
     }
 
     @Override
-    public void onBindViewHolder(VacationViewHolder h, int pos) {
-        Vacation v = data.get(pos);
+    public void onBindViewHolder(@NonNull VacationViewHolder h, int position) {
+        final Vacation v = data.get(position);
         h.title.setText(v.title);
-        h.subtitle.setText(v.startDate + " → " + v.endDate);
-        h.itemView.setOnClickListener(x -> onClick.accept(v));
-        h.itemView.setOnLongClickListener(x -> { onLongClick.accept(v); return true; });
+        h.subtitle.setText(v.startDate + " \u2192 " + v.endDate); // arrow
+
+        h.itemView.setOnClickListener(view -> onClick.onClick(v));
+        h.itemView.setOnLongClickListener(view -> { onLongClick.onLongClick(v); return true; });
     }
 
     @Override
     public int getItemCount() { return data.size(); }
 
     static class VacationViewHolder extends RecyclerView.ViewHolder {
-        TextView title, subtitle;
-        VacationViewHolder(View item) {
-            super(item);
-            title = item.findViewById(android.R.id.text1);
-            subtitle = item.findViewById(android.R.id.text2);
+        final TextView title, subtitle;
+        VacationViewHolder(@NonNull View itemView) {
+            super(itemView);
+            title = itemView.findViewById(android.R.id.text1);
+            subtitle = itemView.findViewById(android.R.id.text2);
         }
     }
 }
