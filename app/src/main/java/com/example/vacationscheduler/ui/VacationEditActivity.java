@@ -1,5 +1,6 @@
 package com.example.vacationscheduler.ui;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.Button;
@@ -51,6 +52,17 @@ public class VacationEditActivity extends AppCompatActivity {
         }
 
         save.setOnClickListener(v -> onSave());
+
+        findViewById(R.id.manageExcursionsBtn).setOnClickListener(v -> {
+            if (vacationId == -1L) {  // creating—save first
+                Toast.makeText(this, "Save the vacation first", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            Intent i = new Intent(this, ExcursionListActivity.class);
+            i.putExtra("vacationId", vacationId);
+            startActivity(i);
+        });
+
     }
 
     private void onSave() {
