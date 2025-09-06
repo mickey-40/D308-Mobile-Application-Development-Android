@@ -6,13 +6,21 @@ import android.text.TextUtils;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
+import android.os.Build;
+import android.content.pm.PackageManager;
+
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.example.vacationscheduler.R;
 import com.example.vacationscheduler.data.entity.Vacation;
+import com.example.vacationscheduler.alerts.AlarmScheduler;
+import com.example.vacationscheduler.util.NotificationHelper;
+
 
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -22,12 +30,28 @@ public class VacationEditActivity extends AppCompatActivity {
     private EditText titleInput, hotelInput, startInput, endInput;
     private VacationViewModel viewModel;
     private long vacationId = -1L;           // -1 means creating a new one
+    private static final int REQ_NOTIF = 1001;
     @Nullable private Vacation current;      // populated when editing
+
+    private void ensureNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= 33) {
+            if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{android.Manifest.permission.POST_NOTIFICATIONS},
+                        REQ_NOTIF
+                );
+            }
+        }
+    }
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_edit);
+        ensureNotificationPermission();
+        NotificationHelper.ensureChannel(this);
 
         titleInput = findViewById(R.id.titleInput);
         hotelInput = findViewById(R.id.hotelInput);
@@ -53,6 +77,39 @@ public class VacationEditActivity extends AppCompatActivity {
 
         save.setOnClickListener(v -> onSave());
 
+        findViewById(R.id.testNotifBtn).setOnClickListener(v -> {
+            // Schedule a test alarm 10 seconds from now
+            String title = titleInput.getText().toString().trim();
+            if (title.isEmpty()) title = "Vacation";
+            com.example.vacationscheduler.alerts.AlarmScheduler.scheduleTestInSeconds(
+                    this, title + " (test)", 10);
+            android.widget.Toast.makeText(this, "Test alert in ~10s", android.widget.Toast.LENGTH_SHORT).show();
+        });
+
+
+        findViewById(R.id.setStartAlertBtn).setOnClickListener(v -> {
+            if (vacationId == -1L) { // must exist to have stable id
+                Toast.makeText(this, "Save the vacation first", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            LocalDate start = parseDateOrError(startInput.getText().toString().trim(), startInput);
+            if (start == null) return;
+            AlarmScheduler.scheduleVacationAlert(this, titleInput.getText().toString().trim(), start, "starting", (int) (vacationId * 2));
+            Toast.makeText(this, "Start alert set", Toast.LENGTH_SHORT).show();
+        });
+
+        findViewById(R.id.setEndAlertBtn).setOnClickListener(v -> {
+            if (vacationId == -1L) {
+                Toast.makeText(this, "Save the vacation first", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            LocalDate end = parseDateOrError(endInput.getText().toString().trim(), endInput);
+            if (end == null) return;
+            AlarmScheduler.scheduleVacationAlert(this, titleInput.getText().toString().trim(), end, "ending", (int) (vacationId * 2 + 1));
+            Toast.makeText(this, "End alert set", Toast.LENGTH_SHORT).show();
+        });
+
+
         findViewById(R.id.manageExcursionsBtn).setOnClickListener(v -> {
             if (vacationId == -1L) {  // creating—save first
                 Toast.makeText(this, "Save the vacation first", Toast.LENGTH_SHORT).show();
@@ -62,6 +119,25 @@ public class VacationEditActivity extends AppCompatActivity {
             i.putExtra("vacationId", vacationId);
             startActivity(i);
         });
+
+        findViewById(R.id.shareBtn).setOnClickListener(v -> {
+            String title = titleInput.getText().toString().trim();
+            String hotel = hotelInput.getText().toString().trim();
+            String s = startInput.getText().toString().trim();
+            String e = endInput.getText().toString().trim();
+
+            String body = "Vacation: " + title +
+                    "\nHotel: " + hotel +
+                    "\nStart: " + s +
+                    "\nEnd: " + e;
+
+            Intent share = new Intent(Intent.ACTION_SEND);
+            share.setType("text/plain");
+            share.putExtra(Intent.EXTRA_SUBJECT, "Vacation Details: " + title);
+            share.putExtra(Intent.EXTRA_TEXT, body);
+            startActivity(Intent.createChooser(share, "Share via"));
+        });
+
 
     }
 

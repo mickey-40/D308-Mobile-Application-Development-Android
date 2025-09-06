@@ -45,6 +45,44 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"/>
 
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/setStartAlertBtn"
+                android:text="Set Start Alert"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"/>
+
+            <Button
+                android:id="@+id/setEndAlertBtn"
+                android:text="Set End Alert"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/shareBtn"
+            android:text="Share Vacation"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
+
+        <Button
+            android:id="@+id/testNotifBtn"
+            android:text="Test Notification (10s)"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"/>
+
+
+
         <Button
             android:id="@+id/manageExcursionsBtn"
             android:text="Manage Excursions"
