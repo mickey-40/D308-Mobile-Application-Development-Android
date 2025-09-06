@@ -11,6 +11,9 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.vacationscheduler.R;
 import com.example.vacationscheduler.data.entity.Excursion;
 import com.example.vacationscheduler.data.entity.Vacation;
+import com.example.vacationscheduler.alerts.AlarmScheduler;
+import com.example.vacationscheduler.util.NotificationHelper;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
@@ -43,6 +46,31 @@ public class ExcursionEditActivity extends AppCompatActivity {
         });
 
         save.setOnClickListener(v -> onSave());
+
+        NotificationHelper.ensureChannel(this);
+
+        findViewById(R.id.exSetAlertBtn).setOnClickListener(v -> {
+            // Need a date and a saved parent vacation (you already have vacationId)
+            String t = title.getText().toString().trim();
+            if (TextUtils.isEmpty(t)) { title.setError("Required"); return; }
+            LocalDate parsed = parseDateOrError(date.getText().toString().trim());
+            if (parsed == null) return;
+
+            // Validate within vacation range (you already do this in onSave; repeat for button)
+            if (vacStart != null && vacEnd != null) {
+                if (parsed.isBefore(vacStart) || parsed.isAfter(vacEnd)) {
+                    date.setError("Date must be within the vacation");
+                    Toast.makeText(this, "Excursion date must be within the vacation dates", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+            }
+
+            // Unique request code (base on vacation + day hash to avoid collisions)
+            int req = (int)((vacationId * 1000) + (parsed.toEpochDay() % 1000));
+            AlarmScheduler.scheduleVacationAlert(this, t, parsed, "today", req);
+            Toast.makeText(this, "Excursion alert set", Toast.LENGTH_SHORT).show();
+        });
+
     }
 
     private void onSave() {
