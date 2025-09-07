@@ -1,28 +1,75 @@
-<strong> **DO NOT DISTRIBUTE OR PUBLICLY POST SOLUTIONS TO THESE LABS. MAKE ALL FORKS OF THIS REPOSITORY WITH SOLUTION CODE PRIVATE. PLEASE REFER TO THE STUDENT CODE OF CONDUCT AND ETHICAL EXPECTATIONS FOR COLLEGE OF INFORMATION TECHNOLOGY STUDENTS FOR SPECIFICS. ** </strong>
+# Vacation Scheduler
 
-# WESTERN GOVERNORS UNIVERSITY 
-## D308 – MOBILE APPLICATION DEVELOPMENT (ANDROID)
-Welcome to Mobile Application Development (Android)! This is an opportunity for students to create page layouts with clean navigation, design mobile application infrastructure and user interfaces, develop secure database-backed mobile applications in an object-oriented language, document solutions for application requirements with storyboards and emulators, articulate challenges in the development process, and describe alternatives methods in overcoming mobile application development problems. 
+## Purpose
+Vacation Scheduler is an Android application (Java, Android Studio, Room framework) that allows travelers to track vacations and excursions. The app supports full CRUD operations, input validation, alerts, and sharing features so users can manage trips in one place.
 
-FOR SPECIFIC TASK INSTRUCTIONS AND REQUIREMENTS FOR THIS ASSESSMENT, PLEASE REFER TO THE COURSE PAGE.
-## BASIC INSTRUCTIONS
-For this assessment, you have an opportunity to test your competency as a mobile application developer. Your understanding of mobile application structure and design will help you to develop applications to meet customer requirements. This task will allow you to demonstrate your ability to apply the skills learned in the course.
+---
 
-## SUPPLEMENTAL RESOURCES 
-1.	How to clone a project to Android Studio using Git?
+## Features
+- **Vacations**
+    - Add, edit, and delete vacations.
+    - Prevent deletion if excursions are associated.
+    - Vacation details include: **title**, **hotel/accommodation**, **start date**, **end date**.
+    - Validation ensures:
+        - Dates use correct `YYYY-MM-DD` format.
+        - End date is after start date.
+    - Set alerts that trigger on start and end dates.
+    - Share vacation details via email, clipboard, or SMS with fields pre-populated.
 
-> Ensure that Android Studio and Git are installed on your system.  New Project, Get from VCS button or the File/New/Project from Version Control. This will open a window  with a prompt to clone the project. Save it in a safe location for the directory and press clone. IntelliJ will prompt you for your credentials. Enter in your WGU Credentials and the project will be cloned onto your local machine.
+- **Excursions**
+    - Add, edit, and delete excursions tied to a vacation.
+    - Excursion details include: **title** and **date**.
+    - Validation ensures:
+        - Date is formatted correctly.
+        - Date is within the associated vacation range.
+    - Set alerts that trigger on excursion dates.
 
-2. How to create a branch and start Development?
+- **Interface**
+    - Home/List of vacations.
+    - Detailed vacation view/edit screen.
+    - List of excursions per vacation.
+    - Detailed excursion view/edit screen.
+    - Clean navigation across all screens.
 
-- GitLab method
-> Press the '+' button located near your branch name. In the dropdown list, press the 'New branch' button. This will allow you to create a name for your branch. Once the branch has been named, you can select 'Create Branch' to push the branch to your repository.
+---
 
-- Android Studio method
-> In Android Studio, Go to the 'Git' button on the top toolbar. Select the new branch option and create a name for the branch. Make sure checkout branch is selected and press create. You can now add a commit message and push the new branch to the local repo.
+## How to Operate
+1. **Home Screen**: shows all vacations.
+    - Tap **+** to add a vacation.
+    - Tap a vacation to edit it.
+    - Long-press a vacation to delete it.
+2. **Vacation Detail**:
+    - Enter title, hotel, start and end dates.
+    - Tap **Save** to create or update.
+    - Tap **Set Start Alert** or **Set End Alert** to schedule notifications.
+    - Tap **Share Vacation** to share details.
+    - Tap **Manage Excursions** to view or add excursions.
+3. **Excursion List**:
+    - Shows excursions tied to a selected vacation.
+    - Tap **+** to add an excursion.
+    - Tap an excursion to edit it.
+    - Long-press to delete.
+4. **Excursion Detail**:
+    - Enter title and date.
+    - Tap **Save** to create or update.
+    - Tap **Set Excursion Alert** to schedule notification.
 
-## SUPPORT
-If you need additional support, please navigate to the course page and reach out to your course instructor.
-## FUTURE USE
-Take this opportunity to create or add to a simple resume portfolio to highlight and showcase your work for future use in career search, experience, and education!
+---
 
+## Android Version
+- Minimum SDK: **26 (Android 8.0 Oreo)**
+- Target SDK: **36**
+- Tested on emulators running API 26, API 33, and API 34.
+
+---
+
+## Repository
+GitLab repository URL:  
+👉 https://gitlab.com/wgu-gitlab-environment/student-repos/marnol34/d308-mobile-application-development-android/-/tree/working_branch?ref_type=heads
+
+---
+
+## Deployment
+- The project builds with Android Studio (Groovy DSL).
+- Room Framework is used as an abstraction over SQLite.
+- A signed **release APK** is included in submission, with screenshots showing the signing process.

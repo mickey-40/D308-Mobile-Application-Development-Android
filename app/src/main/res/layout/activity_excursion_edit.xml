@@ -26,13 +26,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"/>
-
-    <Button
-        android:id="@+id/exTestAlertBtn"
-        android:text="Test Excursion Alert (10s)"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"/>
+<!--Test for Alerts-->
+<!--    <Button-->
+<!--        android:id="@+id/exTestAlertBtn"-->
+<!--        android:text="Test Excursion Alert (10s)"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_marginTop="8dp"/>-->
 
 
 </LinearLayout>

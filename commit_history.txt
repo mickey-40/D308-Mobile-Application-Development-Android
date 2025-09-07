@@ -1,0 +1,12 @@
+* c713345 (HEAD -> working_branch, origin/working_branch) feat(excursions): add excursion-date alerts with validation; optional 10s test trigger (B3/B4/B5)
+* 3b8fec3 feat(excursions): add alert on excursion date with validation (B3/B4/B5)
+* fc6e0dc feat(alerts): reliable alarm scheduling via setAlarmClock + runtime notif permission; added test trigger (B3e)
+* 68ea363 feat(excur): list + add/edit/delete excursions with date-in-range validation (B3g, B3h, B4, B5)
+* 9e12842 feat(ui): implement VacationEditActivity and full vacation CRUD with validation (B1, B2, B3a–d)
+* 13ad2e2 feat: add Vacation entity, DAO, Room database, repository, and ViewModel (B1 backend)
+* 985566f feat(room): add entities, DAOs, DB, repository, ViewModel for vacations (B1)
+* 97f8ee3 chore: initial Android project scaffold (Java, API 26)
+* a7cb6ec (origin/main, origin/HEAD, main) Corrected mispelling
+* d8c87b7 Updated language to reflect Android Studio
+* 9abd0db Added Branching instructions to README
+* 4e74133 Upload README

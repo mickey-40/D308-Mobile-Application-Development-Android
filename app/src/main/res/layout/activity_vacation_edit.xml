@@ -73,13 +73,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"/>
-
-        <Button
-            android:id="@+id/testNotifBtn"
-            android:text="Test Notification (10s)"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"/>
+<!--Test for alerts-->
+<!--        <Button-->
+<!--            android:id="@+id/testNotifBtn"-->
+<!--            android:text="Test Notification (10s)"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="8dp"/>-->
 
 
 
