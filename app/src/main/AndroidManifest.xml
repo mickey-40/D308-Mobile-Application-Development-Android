@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
-    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!-- Android 13+ notifications permission -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -14,23 +15,39 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.VacationScheduler">
 
-        <activity android:name=".ui.VacationEditActivity" />
-
+        <!-- Home / launcher screen -->
         <activity
-            android:name=".ui.VacationListActivity"
+            android:name=".ui.HomeActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".ui.ExcursionEditActivity" />
-        <activity android:name=".ui.ExcursionListActivity" />
+
+        <!-- Vacations list (Up -> Home) -->
+        <activity
+            android:name=".ui.VacationListActivity"
+            android:parentActivityName=".ui.HomeActivity" />
+
+        <!-- Vacation detail/edit (Up -> Vacations list) -->
+        <activity
+            android:name=".ui.VacationEditActivity"
+            android:parentActivityName=".ui.VacationListActivity" />
+
+        <!-- Excursions list (Up -> Vacation detail) -->
+        <activity
+            android:name=".ui.ExcursionListActivity"
+            android:parentActivityName=".ui.VacationEditActivity" />
+
+        <!-- Excursion detail/edit (Up -> Excursions list) -->
+        <activity
+            android:name=".ui.ExcursionEditActivity"
+            android:parentActivityName=".ui.ExcursionListActivity" />
+
+        <!-- Alarm receiver for alerts -->
         <receiver
             android:name=".alerts.VacationAlarmReceiver"
             android:exported="false" />
-
     </application>
-
-
 </manifest>

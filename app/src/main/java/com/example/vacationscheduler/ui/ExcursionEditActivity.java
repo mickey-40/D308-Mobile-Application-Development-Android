@@ -26,9 +26,16 @@ public class ExcursionEditActivity extends AppCompatActivity {
     private ExcursionViewModel vm;
     private VacationViewModel vacationVm;
 
+    @Override public boolean onSupportNavigateUp() { onBackPressed(); return true; }
+
     @Override protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_excursion_edit);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
 
         title = findViewById(R.id.exTitle);
         date  = findViewById(R.id.exDate);

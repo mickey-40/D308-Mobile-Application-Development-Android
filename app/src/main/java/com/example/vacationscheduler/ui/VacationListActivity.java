@@ -20,10 +20,18 @@ public class VacationListActivity extends AppCompatActivity {
     private VacationViewModel viewModel;
     private VacationAdapter adapter;
 
+    @Override public boolean onSupportNavigateUp() { onBackPressed(); return true; }
+
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_list);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
 
         RecyclerView rv = findViewById(R.id.vacationRecyclerView);
         FloatingActionButton fab = findViewById(R.id.addVacationFab);

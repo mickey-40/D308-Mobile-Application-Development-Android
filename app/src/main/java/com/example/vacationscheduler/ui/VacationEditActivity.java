@@ -33,6 +33,9 @@ public class VacationEditActivity extends AppCompatActivity {
     private static final int REQ_NOTIF = 1001;
     @Nullable private Vacation current;      // populated when editing
 
+    @Override public boolean onSupportNavigateUp() { onBackPressed(); return true; }
+
+
     private void ensureNotificationPermission() {
         if (Build.VERSION.SDK_INT >= 33) {
             if (ContextCompat.checkSelfPermission(this, android.Manifest.permission.POST_NOTIFICATIONS)
@@ -50,6 +53,11 @@ public class VacationEditActivity extends AppCompatActivity {
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vacation_edit);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
         ensureNotificationPermission();
         NotificationHelper.ensureChannel(this);
 
@@ -76,15 +84,15 @@ public class VacationEditActivity extends AppCompatActivity {
         }
 
         save.setOnClickListener(v -> onSave());
-
-        findViewById(R.id.testNotifBtn).setOnClickListener(v -> {
-            // Schedule a test alarm 10 seconds from now
-            String title = titleInput.getText().toString().trim();
-            if (title.isEmpty()) title = "Vacation";
-            com.example.vacationscheduler.alerts.AlarmScheduler.scheduleTestInSeconds(
-                    this, title + " (test)", 10);
-            android.widget.Toast.makeText(this, "Test alert in ~10s", android.widget.Toast.LENGTH_SHORT).show();
-        });
+//Test Notification
+//        findViewById(R.id.testNotifBtn).setOnClickListener(v -> {
+//            // Schedule a test alarm 10 seconds from now
+//            String title = titleInput.getText().toString().trim();
+//            if (title.isEmpty()) title = "Vacation";
+//            com.example.vacationscheduler.alerts.AlarmScheduler.scheduleTestInSeconds(
+//                    this, title + " (test)", 10);
+//            android.widget.Toast.makeText(this, "Test alert in ~10s", android.widget.Toast.LENGTH_SHORT).show();
+//        });
 
 
         findViewById(R.id.setStartAlertBtn).setOnClickListener(v -> {

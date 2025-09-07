@@ -17,9 +17,17 @@ public class ExcursionListActivity extends AppCompatActivity {
     private ExcursionViewModel vm;
     private ExcursionAdapter adapter;
 
+    @Override public boolean onSupportNavigateUp() { onBackPressed(); return true; }
+
+
     @Override protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_excursion_list);
+
+        if (getSupportActionBar() != null) {
+            getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        }
+
 
         vacationId = getIntent().getLongExtra("vacationId", -1L);
         if (vacationId == -1L) { finish(); return; }
