@@ -15,6 +15,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.appcompat.app.AlertDialog;
+
 
 import com.example.vacationscheduler.R;
 import com.example.vacationscheduler.data.entity.Vacation;
@@ -145,6 +147,31 @@ public class VacationEditActivity extends AppCompatActivity {
             share.putExtra(Intent.EXTRA_TEXT, body);
             startActivity(Intent.createChooser(share, "Share via"));
         });
+
+        findViewById(R.id.deleteVacationBtn).setOnClickListener(v -> {
+            // You can only delete an existing vacation
+            if (vacationId == -1L || current == null) {
+                Toast.makeText(this, "Save the vacation before deleting", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            new AlertDialog.Builder(this)
+                    .setTitle("Delete Vacation")
+                    .setMessage("Are you sure you want to delete this vacation?")
+                    .setPositiveButton("Delete", (d, which) -> {
+                        // If your ViewModel.delete expects (Vacation, DeleteCallback)
+                        viewModel.delete(current, (deleted, msg) -> runOnUiThread(() -> {
+                            Toast.makeText(this,
+                                    deleted ? "Vacation deleted" : (msg != null ? msg : "Unable to delete"),
+                                    Toast.LENGTH_SHORT).show();
+                            if (deleted) finish();
+                        }));
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
+
+        });
+
 
 
     }
