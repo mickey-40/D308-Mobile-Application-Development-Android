@@ -13,6 +13,9 @@ public class ExcursionViewModel extends AndroidViewModel {
     public ExcursionViewModel(@NonNull Application app){ super(app); repo = new ExcursionRepository(app); }
 
     public LiveData<List<Excursion>> forVacation(long vacationId){ return repo.forVacation(vacationId); }
+
+    public LiveData<Excursion> get(long id){ return repo.get(id); }
+
     public void add(Excursion e, Runnable done){ repo.insert(e, done); }
     public void update(Excursion e, Runnable done){ repo.update(e, done); }
     public void delete(Excursion e, Runnable done){ repo.delete(e, done); }

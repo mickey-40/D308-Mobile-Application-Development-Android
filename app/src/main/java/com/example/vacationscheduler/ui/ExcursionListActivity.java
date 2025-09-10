@@ -36,10 +36,19 @@ public class ExcursionListActivity extends AppCompatActivity {
         FloatingActionButton fab = findViewById(R.id.addExcursionFab);
 
         adapter = new ExcursionAdapter(
-                e -> { /* open edit later if you add editing */ },
+                e -> {
+                    android.util.Log.d("EX_LIST", "click id=" + e.id + " title=" + e.title);
+                    Toast.makeText(this, "Open id=" + e.id, Toast.LENGTH_SHORT).show();
+
+                    Intent i = new Intent(this, ExcursionEditActivity.class);
+                    i.putExtra("vacationId", vacationId);
+                    i.putExtra("excursionId", e.id);   // must be > 0
+                    startActivity(i);
+                },
                 e -> vm.delete(e, () -> runOnUiThread(() ->
                         Toast.makeText(this, "Excursion deleted", Toast.LENGTH_SHORT).show()))
         );
+
 
         rv.setLayoutManager(new LinearLayoutManager(this));
         rv.setAdapter(adapter);

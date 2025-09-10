@@ -26,7 +26,17 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"/>
-<!--Test for Alerts-->
+
+    <Button
+        android:id="@+id/exDeleteBtn"
+        android:text="Delete Excursion"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="@android:color/holo_red_dark"
+        android:textColor="@android:color/white"/>
+
+    <!--Test for Alerts-->
 <!--    <Button-->
 <!--        android:id="@+id/exTestAlertBtn"-->
 <!--        android:text="Test Excursion Alert (10s)"-->

@@ -23,4 +23,7 @@ public class ExcursionRepository {
     public void delete(Excursion e, Runnable onDone) {
         Executors.newSingleThreadExecutor().execute(() -> { dao.delete(e); if (onDone!=null) onDone.run(); });
     }
+
+    public LiveData<Excursion> get(long id) { return dao.get(id); }
+
 }
