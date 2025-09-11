@@ -149,27 +149,25 @@ public class VacationEditActivity extends AppCompatActivity {
         });
 
         findViewById(R.id.deleteVacationBtn).setOnClickListener(v -> {
-            // You can only delete an existing vacation
             if (vacationId == -1L || current == null) {
                 Toast.makeText(this, "Save the vacation before deleting", Toast.LENGTH_SHORT).show();
                 return;
             }
-
             new AlertDialog.Builder(this)
                     .setTitle("Delete Vacation")
                     .setMessage("Are you sure you want to delete this vacation?")
-                    .setPositiveButton("Delete", (d, which) -> {
-                        // If your ViewModel.delete expects (Vacation, DeleteCallback)
+                    .setPositiveButton("Delete", (d, w) -> {
                         viewModel.delete(current, (deleted, msg) -> runOnUiThread(() -> {
-                            Toast.makeText(this,
-                                    deleted ? "Vacation deleted" : (msg != null ? msg : "Unable to delete"),
-                                    Toast.LENGTH_SHORT).show();
-                            if (deleted) finish();
+                            if (deleted) {
+                                Toast.makeText(this, "Vacation deleted", Toast.LENGTH_SHORT).show();
+                                finish();
+                            } else {
+                                Toast.makeText(this, msg != null ? msg : "Unable to delete", Toast.LENGTH_LONG).show();
+                            }
                         }));
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
-
         });
 
 

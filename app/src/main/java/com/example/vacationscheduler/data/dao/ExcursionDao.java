@@ -23,6 +23,9 @@ public interface ExcursionDao {
     @Query("SELECT * FROM excursions WHERE id = :id LIMIT 1")
     LiveData<Excursion> get(long id);
 
+    @Query("SELECT COUNT(*) FROM excursions WHERE vacationId = :vacationId")
+    int countForVacation(long vacationId);
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     long insert(Excursion e);
 

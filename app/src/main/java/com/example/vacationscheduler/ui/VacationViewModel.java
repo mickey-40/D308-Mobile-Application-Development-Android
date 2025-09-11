@@ -10,11 +10,20 @@ import java.util.List;
 
 public class VacationViewModel extends AndroidViewModel {
     private final VacationRepository repo;
-    public VacationViewModel(@NonNull Application app) { super(app); repo = new VacationRepository(app); }
+    public interface DeleteCallback {
+        void onResult(boolean deleted, String message);
+    }
+
+    public VacationViewModel(@NonNull Application app) {
+        super(app);
+        repo = new VacationRepository(app);
+    }
     public LiveData<List<Vacation>> vacations() { return repo.getAll(); }
     public LiveData<Vacation> get(long id) { return repo.get(id); }
 
     public void add(Vacation v, Runnable done) { repo.insert(v, done); }
     public void update(Vacation v, Runnable done) { repo.update(v, done); }
     public void delete(Vacation v, VacationRepository.DeleteCallback cb) { repo.delete(v, cb); }
+
+
 }
